@@ -1,0 +1,92 @@
+/* The energy scene. Motion steps at about 30 frames a second or less, to stay cheap. */
+.flow-card svg { display: block; width: 100%; max-width: 30rem; margin: 0 auto; }
+.node-label { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.node-value { font-size: 19px; font-weight: 650; fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+
+.c-solar { --c: var(--solar); }
+.c-grid { --c: var(--grid); }
+.c-house { --c: var(--house); }
+.c-battery { --c: var(--battery); }
+.c-car { --c: var(--car); }
+
+.node .stroke, .node .roof { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.node .roof { stroke-width: 4; }
+.node .tint { fill: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.node .solid { fill: var(--c); }
+.node .halo { fill: var(--c); }
+
+/* lines */
+.flow path { fill: none; stroke: var(--c); stroke-linecap: round; }
+.flow .track { stroke-width: 3; stroke-opacity: 0.28; transition: stroke-opacity 1s; }
+.flow .dots {
+  animation: travel 2.4s steps(72) infinite;
+  transition: opacity 1.2s, stroke-width 1.2s;
+}
+.flow.idle .track { stroke: var(--axis); stroke-opacity: 0.6; stroke-dasharray: 2 6; }
+.flow.idle .dots, .stale .flow .dots { animation-play-state: paused; }
+.flow .chevron { display: none; stroke-width: 3; stroke-linejoin: round; }
+.stale .flow { opacity: 0.35; }
+@keyframes travel { from { stroke-dashoffset: var(--phase); } to { stroke-dashoffset: calc(var(--phase) - 60px); } }
+
+.hub circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.hub path { fill: var(--ink); }
+
+/* panels and sky */
+.solar-art .panel { fill: light-dark(#27497f, #35578f); transition: opacity 1.5s; }
+.solar-art .cells { fill: none; stroke: light-dark(#9fb6dd, #7f9bce); stroke-width: 1; }
+.solar-art .moon { fill: light-dark(#8591ab, #cdd6ea); }
+.solar-art.night .panel, .solar-art.dim .panel { opacity: 0.55; }
+.solar-art.dim .solid { opacity: 0.5; }
+.solar-art .halo, .solar-art .rays { transition: opacity 1.5s; }
+.solar-art.dim .halo { display: none; }
+.solar-art.producing .rays { animation: spin 24s steps(240) infinite; }
+.solar-art .glint { fill: #fff; opacity: 0.4; animation: glint 5s infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes glint { 0% { translate: 0; animation-timing-function: steps(36); } 30%, 100% { translate: 124px; } }
+
+/* grid and house */
+.node.live .insulator { animation: blink 2s steps(12) infinite alternate; }
+.node .window { fill: light-dark(#f2a900, #ffc740); stroke: var(--c); stroke-width: 1.5; transition: fill-opacity 1.5s; }
+.node .mullion { stroke: var(--c); stroke-width: 1; }
+@keyframes blink { to { opacity: 0.25; } }
+
+/* battery */
+.battery-art .level {
+  fill: var(--c); transform-box: fill-box; transform-origin: bottom;
+  transition: transform 1.5s ease, fill 1.5s;
+}
+.battery-art.low .level { fill: var(--warning); }
+.battery-art .ticks { stroke: var(--surface); stroke-width: 1.5; }
+.battery-art .unknown { stroke-dasharray: 4 4; }
+.battery-art .bolt { fill: var(--ink); stroke: var(--surface); stroke-width: 2.5; paint-order: stroke; animation: blink 1.6s steps(12) infinite alternate; }
+
+/* wallbox and car */
+.car-art .led { fill: var(--battery); }
+.car-art.offline .led, .car-art.fault .led { fill: var(--critical); }
+.car-art .glass { fill: color-mix(in srgb, var(--c) 45%, var(--surface)); }
+.car-art .wheel { fill: var(--ink); stroke: var(--surface); stroke-width: 2.5; }
+.car-art .cable { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.car-art .current { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-dasharray: 4 8; display: none; }
+.car-art .port { fill: var(--c); }
+.car-art .glow { opacity: 0; }
+.car-art.charging .current { display: inline; animation: current 1s steps(24) infinite; }
+.car-art.charging .glow { animation: glow 2.4s steps(24) infinite alternate; }
+.car-art.charging .port { animation: blink 0.8s steps(8) infinite alternate; }
+/* no car: only the outline of the parking place */
+.car-art.empty .vehicle *, .car-art.offline .vehicle * { fill: none; stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.car-art.offline { --c: var(--muted); }
+.car-art .badge circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.car-art .badge path { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.car-art.fault .badge circle, .car-art.offline .badge circle { stroke: var(--critical); }
+@keyframes current { to { stroke-dashoffset: -12px; } }
+@keyframes glow { from { opacity: 0.04; } to { opacity: 0.22; } }
+
+.stale * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-card * { animation: none !important; transition: none !important; }
+  .flow .dots, .solar-art .glint { display: none; }
+  .flow .track { stroke-opacity: 0.8; }
+  .flow:not(.idle) .chevron { display: inline; }
+  .car-art.charging .glow { opacity: 0.15; }
+}

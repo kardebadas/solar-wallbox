@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title">
+  <title id="title">Energy flows from the sun to the panels, then to the house, the battery and the car; the grid fills in when needed.</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; fill: #edf1fa; font-size: 19px; font-weight: 600; }
+    .note { fill: #a3aec6; font-size: 14px; font-weight: 400; }
+    .line { fill: none; stroke-width: 7; stroke-linecap: round; opacity: .22; }
+    .flow { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 21; animation: flow .9s linear infinite; }
+    .slow { animation-duration: 2.8s; opacity: .7; }
+    .ray { fill: none; stroke: #f5ac12; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 14; animation: flow 1.1s linear infinite; }
+    .icon { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes flow { to { stroke-dashoffset: -22; } }
+    @media (prefers-reduced-motion: reduce) { .flow, .ray { animation: none; } }
+  </style>
+  <rect width="960" height="440" rx="22" fill="#14213a"/>
+
+  <!-- sun -->
+  <g transform="translate(78 82)">
+    <g stroke="#f5ac12" stroke-width="6" stroke-linecap="round">
+      <path d="M0-46v12M0 34v12M-46 0h12M34 0h12M-33-33l9 9M24 24l9 9M-33 33l9-9M24-24l9-9"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+    </g>
+    <circle r="24" fill="#f5ac12"/>
+  </g>
+  <path class="ray" d="M132 82L188 96M126 112L182 130"/>
+
+  <!-- panels -->
+  <g class="icon" stroke="#f5ac12">
+    <path d="M222 78h106l-24 66H198z" fill="#27497f"/>
+    <path d="M213 100h106M206 122h106M257 78l-24 66M293 78l-24 66M251 144v18M231 162h40"/>
+  </g>
+  <text x="262" y="192">Panels</text>
+
+  <!-- connections, each drawn in the direction the energy goes -->
+  <g stroke="#f5ac12"><path class="line" d="M330 110C420 112 400 218 448 218"/><path class="flow" d="M330 110C420 112 400 218 448 218"/></g>
+  <g stroke="#e24d8b"><path class="line" d="M512 214C590 208 590 108 696 108"/><path class="flow" d="M512 214C590 208 590 108 696 108"/></g>
+  <g stroke="#00a888"><path class="line" d="M450 232C380 250 380 332 262 332"/><path class="flow" d="M450 232C380 250 380 332 262 332"/></g>
+  <g stroke="#338ced"><path class="line" d="M510 232C580 250 570 334 660 334"/><path class="flow" d="M510 232C580 250 570 334 660 334"/></g>
+  <g stroke="#9887ef"><path class="line" d="M480 316V254"/><path class="flow slow" d="M480 316V254"/></g>
+
+  <!-- inverter -->
+  <circle cx="480" cy="220" r="32" fill="#182033" stroke="#edf1fa" stroke-width="4"/>
+  <path d="M486 202l-18 22h11l-5 16 18-22h-11z" fill="#edf1fa"/>
+
+  <!-- house -->
+  <g class="icon" stroke="#e24d8b">
+    <path d="M712 100v54h88v-54" fill="#3a2442"/>
+    <path d="M700 108l56-46 56 46M745 154v-28h22v28M786 80V66h10v22"/>
+  </g>
+  <text x="756" y="192">House</text>
+
+  <!-- house battery -->
+  <rect x="190" y="290" width="60" height="86" rx="10" fill="#182033"/>
+  <rect x="198" y="330" width="44" height="38" rx="4" fill="#00a888">
+    <animate attributeName="y" values="344;298;344" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="24;70;24" dur="7s" repeatCount="indefinite"/>
+  </rect>
+  <g class="icon" stroke="#00a888"><rect x="190" y="290" width="60" height="86" rx="10"/><path d="M208 282h24"/></g>
+  <text x="220" y="404">Battery</text>
+
+  <!-- grid -->
+  <g class="icon" stroke="#9887ef">
+    <path d="M454 388l18-66h16l18 66M462 360h36M466 344l32 16M494 344l-32 16M446 334h68M472 322l8-10 8 10"/>
+  </g>
+  <text x="480" y="413">Grid <tspan class="note">only when needed</tspan></text>
+
+  <!-- wallbox and car -->
+  <g class="icon" stroke="#338ced">
+    <rect x="668" y="302" width="32" height="48" rx="8" fill="#1f3258"/>
+    <path d="M684 350v26M672 376h24M677 334h14"/>
+    <path d="M746 356h-14v-22q0-8 12-10l24-28q4-4 12-4h40q8 0 13 6l20 26q14 3 14 14v18h-13M778 356h54" fill="#1f3258"/>
+    <path d="M684 350q2 24 24 16t24-30" stroke="#edf1fa"/>
+    <circle cx="762" cy="358" r="14" fill="#14213a"/>
+    <circle cx="848" cy="358" r="14" fill="#14213a"/>
+  </g>
+  <circle cx="684" cy="318" r="4" fill="#00a888"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+  <rect x="770" y="338" width="70" height="6" rx="3" fill="#338ced"><animate attributeName="width" values="8;70" dur="5s" repeatCount="indefinite"/></rect>
+  <text x="790" y="404">Car</text>
+</svg>
